@@ -1,32 +1,46 @@
-# AI-Powered Smart Hiring System
+# AI Hiring | Evidence Worksheet
 
-**Product concept | AI-assisted recruitment | Human-reviewed decision support**
+**AI-assisted recruitment concept • human-reviewed evidence organization**
 
-A proposal for improving recruiter productivity by organizing resumes and comparing candidate skills against job requirements. This repository documents the product idea, not a deployed recruitment application.
+A runnable educational prototype showing how a recruiter might organize documented requirements and prepare consistent interview questions. The original AI hiring concept is preserved in the attached PDF. The working demo uses only fictional profiles and deterministic text matching.
 
-## Proposed workflow
+```mermaid
+flowchart LR
+ A[Fictional profile] --> C[Exact phrase lookup]
+ B[Illustrative role requirements] --> C
+ C --> D[Line-cited evidence worksheet]
+ D --> E[Structured interview prompts]
+ E --> F[Human review]
+```
 
-1. Upload a resume and provide a job description.
-2. Extract structured skills and experience using natural language processing.
-3. Compare documented competencies with job requirements.
-4. Present a transparent match explanation, skill gaps and candidate interview questions.
-5. Let a qualified recruiter review the evidence and make the hiring decision.
+## Working demo
 
-## Design goals
+- Choose between two fictional resume excerpts and two illustrative role requirements.
+- Match phrases and show the exact source line rather than assigning a candidate score.
+- Clearly mark phrases not found; missing text is not proof of a missing skill.
+- Generate job-related interview prompts and export the fictional worksheet as CSV.
 
-- Reduce repetitive manual screening while making the basis of recommendations understandable.
-- Explore role-specific matching for finance, banking and business roles.
-- Show potential skill gaps and relevant interview questions.
-- Evaluate fairness and accessibility before any real-world use. Automated rankings are not hiring decisions; candidate consent, data minimization, validation and human oversight would be essential.
+No actual applicant data, candidate ranking, eligibility determination, personality prediction, automated hiring decisions, external API or AI scoring model is used. A trained recruiter must evaluate genuine evidence independently. The demo is not suitable for real-world hiring decisions.
 
-## Project presentation
+## Run
 
-[AI Hiring — product concept (PDF)](AI%20Hiring.pdf) covers the hiring challenge, proposed architecture, dashboard concept, possible business model and roadmap.
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py --server.address 127.0.0.1
+python -m unittest test_worksheet -v
+```
 
-## Status and next steps
+Verified on 23 December 2026: both automated tests passed, covering evidence attribution, exact-matching boundaries and actual Streamlit worksheet generation. Live local browser generated four evidence rows and corresponding prompts.
 
-This is a concept presentation. No runnable application, training data, validated matching model, fairness evaluation or operational results are included. Performance and bias-reduction claims in the original pitch are aspirations, not verified outcomes.
+## Repository files
 
-Next steps: define a privacy-preserving test dataset, develop a prototype with evidence-based matching, validate accuracy and disparate impact, and introduce recruiter review. The presentation also proposes future video and personality analysis; these ideas require particular scrutiny for validity, accessibility, privacy and fairness before consideration.
+- `app.py` — fictional interactive worksheet
+- `worksheet.py` — deterministic phrase evidence and prompt generation
+- `test_worksheet.py` — logic and app tests
+- [Original AI Hiring product concept (PDF)](AI%20Hiring.pdf)
 
-**Portfolio project by Abhishek Vishal.**
+## Future work
+
+Any genuine recruitment deployment would need consent, privacy controls, accessibility, independent fairness and accuracy evaluation, and qualified human review. Original pitch claims are aspirations, not verified outcomes.
+
+**Portfolio:** Abhishek Vishal • MBA (AI for Business Strategy) • [GitHub profile](https://github.com/abhishekvishal81-tech)
